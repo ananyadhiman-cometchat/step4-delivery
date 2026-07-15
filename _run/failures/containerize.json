@@ -1,0 +1,16 @@
+{
+  "runId": "run-20260715T082155Z-59592",
+  "waveId": null,
+  "slug": "del",
+  "stage": "containerize",
+  "ts": "2026-07-15T08:21:55Z",
+  "class": "agent",
+  "gate": "containerize",
+  "summary": "' proxy_pass http'",
+  "evidence": [],
+  "signals": {
+    "exit": 3,
+    "isError": true,
+    "stage": "containerize"
+  }
+}

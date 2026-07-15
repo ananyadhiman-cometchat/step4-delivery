@@ -6,3 +6,10 @@
 {"ts": "2026-07-15T07:20:51Z", "runId": "run-20260715T072049Z-42416", "waveId": null, "slug": "del", "stage": "preflight", "evt": "stage_end", "exit": 0, "durationS": 1.5}
 {"ts": "2026-07-15T07:20:51Z", "runId": "run-20260715T072051Z-42434", "waveId": null, "slug": "del", "stage": "build", "evt": "stage_start"}
 {"ts": "2026-07-15T08:08:34Z", "runId": "run-20260715T072051Z-42434", "waveId": null, "slug": "del", "stage": "build", "evt": "stage_end", "exit": 2, "durationS": 2863.7}
+{"ts": "2026-07-15T08:20:41Z", "runId": "run-20260715T082041Z-58861", "waveId": null, "slug": "del", "stage": "containerize", "evt": "stage_start"}
+{"ts": "2026-07-15T08:20:41Z", "runId": "run-20260715T082041Z-58861", "waveId": null, "slug": "del", "stage": "containerize", "evt": "failure", "cause": "agent", "gate": "containerize", "summary": "' proxy_pass http'"}
+{"ts": "2026-07-15T08:20:41Z", "runId": "run-20260715T082041Z-58861", "waveId": null, "slug": "del", "stage": "containerize", "evt": "stage_error", "exit": 3, "err": "' proxy_pass http'"}
+{"ts": "2026-07-15T08:21:55Z", "runId": "run-20260715T082155Z-59592", "waveId": null, "slug": "del", "stage": "containerize", "evt": "stage_start"}
+{"ts": "2026-07-15T08:21:55Z", "runId": "run-20260715T082155Z-59592", "waveId": null, "slug": "del", "stage": "containerize", "evt": "failure", "cause": "agent", "gate": "containerize", "summary": "' proxy_pass http'"}
+{"ts": "2026-07-15T08:21:55Z", "runId": "run-20260715T082155Z-59592", "waveId": null, "slug": "del", "stage": "containerize", "evt": "stage_error", "exit": 3, "err": "' proxy_pass http'"}
+{"ts": "2026-07-15T08:23:40Z", "runId": "run-20260715T082340Z-60662", "waveId": null, "slug": "del", "stage": "containerize", "evt": "stage_start"}
