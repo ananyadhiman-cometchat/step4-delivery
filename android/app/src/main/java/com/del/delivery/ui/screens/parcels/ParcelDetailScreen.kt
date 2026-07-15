@@ -207,9 +207,10 @@ private fun ParcelInfoCard(parcel: Parcel) {
             InfoRow("Value", "\$${parcel.declaredValue}")
             InfoRow("Pickup", parcel.pickupAddress)
             InfoRow("Delivery", parcel.deliveryAddress)
+            InfoRow("Customer", parcel.customerName ?: parcel.customerUid)
             InfoRow("ETA", parcel.estimatedDelivery.take(10))
             parcel.deliveredAt?.let { InfoRow("Delivered At", it.take(10)) }
-            parcel.courierUid?.let { InfoRow("Courier UID", it) }
+            parcel.courierUid?.let { InfoRow("Courier", parcel.courierName ?: it) }
         }
     }
 }

@@ -12,6 +12,9 @@ export interface Parcel {
   customer_uid: string;
   courier_uid: string | null;
   dispatcher_uid: string;
+  customer_name?: string | null;   // resolved by the API's users join
+  courier_name?: string | null;
+  dispatcher_name?: string | null;
   status: ParcelStatus;
   description: string;
   declared_value: string; // Money as string per spec

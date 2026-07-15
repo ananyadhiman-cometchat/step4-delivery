@@ -36,10 +36,14 @@
           <div class="field-label">Delivery Address</div>
           <div class="field-value">{{ p.delivery_address }}</div>
         </div>
+        <div class="detail-field">
+          <div class="field-label">Customer</div>
+          <div class="field-value">{{ p.customer_name || p.customer_uid }}</div>
+        </div>
         @if (p.courier_uid) {
           <div class="detail-field">
             <div class="field-label">Assigned Courier</div>
-            <div class="field-value"><code style="font-size:12px">{{ p.courier_uid }}</code></div>
+            <div class="field-value">{{ p.courier_name || p.courier_uid }}</div>
           </div>
         }
         @if (p.delivered_at) {

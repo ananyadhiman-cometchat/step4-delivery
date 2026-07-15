@@ -43,7 +43,10 @@ data class Parcel(
     @SerializedName("delivery_address") val deliveryAddress: String,
     @SerializedName("estimated_delivery") val estimatedDelivery: String,
     @SerializedName("delivered_at") val deliveredAt: String?,
-    @SerializedName("created_at") val createdAt: String
+    @SerializedName("created_at") val createdAt: String,
+    @SerializedName("customer_name") val customerName: String? = null,   // resolved by the API's users join
+    @SerializedName("courier_name") val courierName: String? = null,
+    @SerializedName("dispatcher_name") val dispatcherName: String? = null
 )
 
 data class ParcelEvent(

@@ -59,7 +59,12 @@ router.get('/', requireAuth, (req, res) => {
   const where = conditions.length ? `WHERE ${conditions.join(' AND ')}` : '';
 
   const total = db.prepare(`SELECT COUNT(*) as cnt FROM parcels p ${where}`).get(...params).cnt;
-  const rows = db.prepare(`SELECT * FROM parcels p ${where} ORDER BY p.created_at DESC LIMIT ? OFFSET ?`)
+  const rows = db.prepare(`SELECT p.*, cust.name AS customer_name, cour.name AS courier_name, disp.name AS dispatcher_name
+    FROM parcels p
+    LEFT JOIN users cust ON cust.uid = p.customer_uid
+    LEFT JOIN users cour ON cour.uid = p.courier_uid
+    LEFT JOIN users disp ON disp.uid = p.dispatcher_uid
+    ${where} ORDER BY p.created_at DESC LIMIT ? OFFSET ?`)
     .all(...params, limit, offset);
 
   res.json(paginated(rows, total, page, limit));
@@ -67,7 +72,12 @@ router.get('/', requireAuth, (req, res) => {
 
 // GET /api/parcels/:id
 router.get('/:id', requireAuth, (req, res) => {
-  const parcel = db.prepare('SELECT * FROM parcels WHERE id = ?').get(req.params.id);
+  const parcel = db.prepare(`SELECT p.*, cust.name AS customer_name, cour.name AS courier_name, disp.name AS dispatcher_name
+    FROM parcels p
+    LEFT JOIN users cust ON cust.uid = p.customer_uid
+    LEFT JOIN users cour ON cour.uid = p.courier_uid
+    LEFT JOIN users disp ON disp.uid = p.dispatcher_uid
+    WHERE p.id = ?`).get(req.params.id);
   if (!parcel) return res.status(404).json({ detail: 'Parcel not found' });
 
   const user = req.user;
