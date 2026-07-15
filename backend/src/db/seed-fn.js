@@ -3,7 +3,7 @@ const { v4: uuidv4 } = require('uuid');
 const db = require('./index');
 const { provisionUser } = require('../lib/cometchat');
 
-const SEED_PASSWORD = 'Seed1234!';
+const SEED_PASSWORD = 'Del@seed2026!';  // pipeline-canonical e2e password (<Slug>@seed2026!) — the e2e logs in with this
 
 const SEED_USERS = [
   { uid: 'del-adm-001', name: 'Priya Admins',   email: 'admin@del.io',    role: 'admin' },
