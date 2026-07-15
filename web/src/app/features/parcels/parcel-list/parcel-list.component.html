@@ -1,0 +1,77 @@
+<div class="page">
+  <div class="page-header">
+    <h1>{{ user?.role === 'customer' ? 'My Parcel' : 'Parcels' }}</h1>
+  </div>
+
+  @if (error()) {
+    <div class="alert alert-error">{{ error() }}</div>
+  }
+
+  <div class="card">
+    <div class="filters">
+      <select [ngModel]="statusFilter()" (ngModelChange)="statusFilter.set($event); onFilterChange()">
+        @for (opt of statusOptions; track opt.value) {
+          <option [value]="opt.value">{{ opt.label }}</option>
+        }
+      </select>
+      <span style="color: var(--text-muted); font-size: 13px">{{ total() }} parcels</span>
+    </div>
+
+    @if (loading()) {
+      <div class="spinner-wrap"><div class="spinner"></div></div>
+    } @else if (parcels().length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">📦</div>
+        <h3>No parcels found</h3>
+        <p>No parcels match your current filters.</p>
+      </div>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Tracking #</th>
+              <th>Status</th>
+              <th>Description</th>
+              <th>Delivery Address</th>
+              <th>ETA</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (parcel of parcels(); track parcel.id) {
+              <tr>
+                <td><code style="font-size:12px">{{ parcel.tracking_number }}</code></td>
+                <td>
+                  <span class="badge badge-{{ parcel.status }}">
+                    {{ statusLabels[parcel.status] }}
+                  </span>
+                </td>
+                <td style="max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap">
+                  {{ parcel.description }}
+                </td>
+                <td style="max-width:200px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap">
+                  {{ parcel.delivery_address }}
+                </td>
+                <td style="white-space:nowrap; color: var(--text-muted); font-size:13px">
+                  {{ parcel.estimated_delivery | slice:0:10 }}
+                </td>
+                <td>
+                  <a class="btn btn-sm btn-secondary" [routerLink]="['/parcels', parcel.id]">View</a>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      @if (totalPages > 1) {
+        <div class="pagination">
+          <button class="btn btn-sm btn-secondary" (click)="prevPage()" [disabled]="page() === 1">← Prev</button>
+          <span>Page {{ page() }} of {{ totalPages }}</span>
+          <button class="btn btn-sm btn-secondary" (click)="nextPage()" [disabled]="page() >= totalPages">Next →</button>
+        </div>
+      }
+    }
+  </div>
+</div>

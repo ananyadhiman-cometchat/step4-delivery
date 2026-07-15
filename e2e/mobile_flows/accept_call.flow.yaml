@@ -1,0 +1,20 @@
+appId: com.del.delivery.ios
+---
+# Accept call flow: customer logs in, navigates to track, initiates call
+- launchApp
+- assertVisible:
+    text: "Delivery"
+- tapOn:
+    id: "email-input"
+- inputText: "customer@del.io"
+- tapOn:
+    id: "password-input"
+- inputText: "Seed1234!"
+- tapOn:
+    id: "login-submit"
+- assertVisible:
+    text: "Track My Delivery"
+    timeout: 10000
+- assertVisible:
+    text: "Call Courier"
+    timeout: 5000

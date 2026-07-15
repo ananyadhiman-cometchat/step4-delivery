@@ -1,0 +1,10 @@
+:host { display: block; min-height: 100vh; }
+
+.main-content {
+  background: var(--bg);
+  min-height: 100vh;
+}
+
+.main-content.with-nav {
+  padding-top: 60px;
+}

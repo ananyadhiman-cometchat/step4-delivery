@@ -1,0 +1,21 @@
+<nav>
+  <a class="brand" routerLink="/dashboard">
+    🚚 Deliver
+  </a>
+  <div class="nav-links">
+    @for (link of navLinks; track link.path) {
+      <a
+        class="nav-link"
+        [routerLink]="link.path"
+        routerLinkActive="active"
+      >{{ link.label }}</a>
+    }
+  </div>
+  <div class="nav-right">
+    @if (auth.currentUser(); as user) {
+      <span class="user-info">{{ user.name }}</span>
+      <span class="role-badge badge badge-{{ user.role }}">{{ user.role }}</span>
+    }
+    <button class="logout-btn" (click)="logout()">Logout</button>
+  </div>
+</nav>

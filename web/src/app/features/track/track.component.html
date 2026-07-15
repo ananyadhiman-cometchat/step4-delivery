@@ -1,0 +1,95 @@
+<div class="page">
+  <div class="page-header">
+    <h1>Track My Delivery</h1>
+    <a class="btn btn-secondary btn-sm" routerLink="/parcels">← My Parcel</a>
+  </div>
+
+  @if (loading()) {
+    <div class="spinner-wrap"><div class="spinner"></div></div>
+  } @else if (error()) {
+    <div class="alert alert-error">{{ error() }}</div>
+  } @else if (parcel(); as p) {
+    <div class="card" style="margin-bottom: 20px">
+      <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 20px">
+        <div>
+          <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 4px">{{ p.tracking_number }}</h2>
+          <p style="color: var(--text-muted)">{{ p.description }}</p>
+        </div>
+        <span class="badge badge-{{ p.status }}" style="font-size: 14px; padding: 6px 14px">
+          {{ statusLabels[p.status] }}
+        </span>
+      </div>
+
+      <!-- Progress stepper -->
+      @if (p.status !== 'failed') {
+        <div style="display: flex; align-items: center; gap: 0; margin-bottom: 24px; overflow-x: auto; padding-bottom: 8px">
+          @for (step of progressSteps; track step.key; let last = $last) {
+            <div style="display: flex; align-items: center; flex: 1; min-width: 80px">
+              <div style="text-align: center; flex: 1">
+                <div style="width: 28px; height: 28px; border-radius: 50%; margin: 0 auto 6px;
+                  display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 700;
+                  background: {{ step.done ? 'var(--primary)' : 'var(--gray-200)' }};
+                  color: {{ step.done ? '#fff' : 'var(--gray-400)' }}">
+                  {{ step.done ? '✓' : '' }}
+                </div>
+                <div style="font-size: 11px; color: {{ step.done ? 'var(--primary)' : 'var(--text-muted)' }}; font-weight: 500">
+                  {{ step.label }}
+                </div>
+              </div>
+              @if (!last) {
+                <div style="height: 2px; flex: 1; background: {{ step.done ? 'var(--primary)' : 'var(--gray-200)' }}; margin-top: -20px"></div>
+              }
+            </div>
+          }
+        </div>
+      }
+
+      <div class="detail-grid">
+        <div class="detail-field">
+          <div class="field-label">Estimated Delivery</div>
+          <div class="field-value" style="font-weight: 600">{{ p.estimated_delivery | slice:0:10 }}</div>
+        </div>
+        <div class="detail-field">
+          <div class="field-label">Delivery Address</div>
+          <div class="field-value">{{ p.delivery_address }}</div>
+        </div>
+        @if (p.delivered_at) {
+          <div class="detail-field">
+            <div class="field-label">Delivered At</div>
+            <div class="field-value">{{ p.delivered_at | slice:0:16 }}</div>
+          </div>
+        }
+      </div>
+
+      @if (p.courier_uid) {
+        <div style="display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap">
+          <a class="btn btn-primary" [routerLink]="['/chat']">
+            💬 Message Courier
+          </a>
+          <button class="btn btn-secondary" (click)="null" title="CometChat call — coming soon">
+            📞 Call Courier
+          </button>
+        </div>
+      }
+    </div>
+
+    <div class="card">
+      <h3 style="font-size: 15px; font-weight: 600; margin-bottom: 16px">Delivery Timeline</h3>
+      @if (events().length === 0) {
+        <p style="color: var(--text-muted); font-size: 14px">No updates yet.</p>
+      } @else {
+        <ul class="timeline">
+          @for (ev of events(); track ev.id) {
+            <li class="timeline-item">
+              <div class="timeline-time">{{ ev.occurred_at | slice:0:16 }}</div>
+              <div class="timeline-event">{{ ev.event_type | titlecase }}</div>
+              @if (ev.note) {
+                <div class="timeline-note">{{ ev.note }}</div>
+              }
+            </li>
+          }
+        </ul>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,79 @@
+<div class="page">
+  <div class="page-header">
+    <h1>Routes</h1>
+    @if (canCreate) {
+      <button class="btn btn-primary btn-sm" (click)="showForm.set(!showForm())">
+        {{ showForm() ? 'Cancel' : '+ New Route' }}
+      </button>
+    }
+  </div>
+
+  @if (error()) { <div class="alert alert-error">{{ error() }}</div> }
+
+  @if (showForm()) {
+    <div class="card" style="margin-bottom: 20px">
+      <h3 style="font-size: 15px; font-weight: 600; margin-bottom: 16px">Create Route</h3>
+      @if (formError()) { <div class="alert alert-error">{{ formError() }}</div> }
+      <div class="form-group">
+        <label>Courier UID</label>
+        <input type="text" [(ngModel)]="formCourierUid" placeholder="del-cur-001" />
+      </div>
+      <div class="form-group">
+        <label>Date (YYYY-MM-DD)</label>
+        <input type="date" [(ngModel)]="formDate" />
+      </div>
+      <div class="form-group">
+        <label>Parcel IDs (comma-separated)</label>
+        <textarea [(ngModel)]="formParcelIds" placeholder="uuid1, uuid2, ..."></textarea>
+      </div>
+      <button class="btn btn-primary" (click)="createRoute()" [disabled]="formSaving()">
+        {{ formSaving() ? 'Creating…' : 'Create Route' }}
+      </button>
+    </div>
+  }
+
+  <div class="card">
+    @if (loading()) {
+      <div class="spinner-wrap"><div class="spinner"></div></div>
+    } @else if (routes().length === 0) {
+      <div class="empty-state">
+        <div class="empty-icon">🗺️</div>
+        <h3>No routes found</h3>
+        <p>Create a route to assign parcels to couriers.</p>
+      </div>
+    } @else {
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Courier UID</th>
+              <th>Date</th>
+              <th>Parcels</th>
+              <th>Status</th>
+              <th>Created By</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (route of routes(); track route.id) {
+              <tr>
+                <td><code style="font-size:12px">{{ route.courier_uid }}</code></td>
+                <td>{{ route.date }}</td>
+                <td>{{ route.parcel_ids.length }} parcel{{ route.parcel_ids.length !== 1 ? 's' : '' }}</td>
+                <td><span class="badge badge-{{ route.status }}">{{ route.status | titlecase }}</span></td>
+                <td><code style="font-size:12px">{{ route.created_by_uid }}</code></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      @if (totalPages > 1) {
+        <div class="pagination">
+          <button class="btn btn-sm btn-secondary" (click)="prevPage()" [disabled]="page() === 1">← Prev</button>
+          <span>Page {{ page() }} of {{ totalPages }}</span>
+          <button class="btn btn-sm btn-secondary" (click)="nextPage()" [disabled]="page() >= totalPages">Next →</button>
+        </div>
+      }
+    }
+  </div>
+</div>

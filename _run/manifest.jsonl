@@ -1,0 +1,8 @@
+{"ts": "2026-07-14T13:19:04Z", "runId": "run-20260714T131904Z-31712", "waveId": null, "slug": "del", "stage": "preflight", "evt": "stage_start"}
+{"ts": "2026-07-14T13:20:25Z", "runId": "run-20260714T131904Z-31712", "waveId": null, "slug": "del", "stage": "preflight", "evt": "stage_end", "exit": 0, "durationS": 80.8}
+{"ts": "2026-07-15T07:15:19Z", "runId": "run-20260715T071519Z-42172", "waveId": null, "slug": "del", "stage": "provision-app", "evt": "stage_start"}
+{"ts": "2026-07-15T07:20:49Z", "runId": "run-20260715T071519Z-42172", "waveId": null, "slug": "del", "stage": "provision-app", "evt": "stage_end", "exit": 0, "durationS": 330.3}
+{"ts": "2026-07-15T07:20:49Z", "runId": "run-20260715T072049Z-42416", "waveId": null, "slug": "del", "stage": "preflight", "evt": "stage_start"}
+{"ts": "2026-07-15T07:20:51Z", "runId": "run-20260715T072049Z-42416", "waveId": null, "slug": "del", "stage": "preflight", "evt": "stage_end", "exit": 0, "durationS": 1.5}
+{"ts": "2026-07-15T07:20:51Z", "runId": "run-20260715T072051Z-42434", "waveId": null, "slug": "del", "stage": "build", "evt": "stage_start"}
+{"ts": "2026-07-15T08:08:34Z", "runId": "run-20260715T072051Z-42434", "waveId": null, "slug": "del", "stage": "build", "evt": "stage_end", "exit": 2, "durationS": 2863.7}

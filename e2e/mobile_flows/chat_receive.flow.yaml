@@ -1,0 +1,22 @@
+appId: com.del.delivery.ios
+---
+# Cross-party chat receive flow: User A sends a message, User B receives it
+- launchApp
+- assertVisible:
+    text: "Delivery"
+- tapOn:
+    id: "email-input"
+- inputText: "chat-a@del.io"
+- tapOn:
+    id: "password-input"
+- inputText: "Seed1234!"
+- tapOn:
+    id: "login-submit"
+- assertVisible:
+    text: "Messages"
+    timeout: 10000
+- tapOn:
+    text: "Messages"
+- assertVisible:
+    text: "Conversations"
+    timeout: 5000

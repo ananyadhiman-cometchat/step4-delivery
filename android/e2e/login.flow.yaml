@@ -1,0 +1,17 @@
+appId: com.del.delivery
+---
+# Login smoke flow: launch → fill credentials → submit → assert dashboard
+- launchApp
+- assertVisible:
+    text: "Delivery"
+- tapOn:
+    id: "email-input"
+- inputText: "admin@del.io"
+- tapOn:
+    id: "password-input"
+- inputText: "Seed1234!"
+- tapOn:
+    id: "login-submit"
+- assertVisible:
+    text: "Dashboard"
+    timeout: 10000
