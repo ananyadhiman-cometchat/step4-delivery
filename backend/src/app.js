@@ -7,7 +7,9 @@ const seed = require('./db/seed-fn');
 
 migrate();
 seed();
-seed.seedCometChatUsers().catch(err => console.error('[cometchat-seed]', err.message));
+seed.seedCometChatUsers()
+  .then(() => seed.seedCometChatConversations())   // seed demo-account conversations after users exist
+  .catch(err => console.error('[cometchat-seed]', err.message));
 
 const app = express();
 

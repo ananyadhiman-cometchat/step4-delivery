@@ -69,4 +69,34 @@ async function getAuthToken(uid, name, role, avatarUrl = null) {
   }
 }
 
-module.exports = { provisionUser, getAuthToken };
+// Send a text message on behalf of `fromUid` to `toUid` (user conversation). Creates the conversation if
+// it doesn't exist — used to seed demo chats between the app's demo accounts so they have chats to open/call.
+async function sendMessage(fromUid, toUid, text) {
+  if (!configured()) return null;
+  const url = `https://${COMETCHAT_APP_ID}.api-${COMETCHAT_REGION}.cometchat.io/v3/messages`;
+  try {
+    const res = await fetch(url, {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        apikey: COMETCHAT_REST_API_KEY,
+        onBehalfOf: fromUid,
+      },
+      body: JSON.stringify({
+        category: 'message', type: 'text',
+        data: { text }, receiver: toUid, receiverType: 'user',
+      }),
+    });
+    const json = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      console.error('[cometchat] sendMessage %s->%s: %s', fromUid, toUid, json?.error?.code ?? res.status);
+      return null;
+    }
+    return json?.data ?? null;
+  } catch (err) {
+    console.error('[cometchat] sendMessage %s->%s: %s', fromUid, toUid, err.message);
+    return null;
+  }
+}
+
+module.exports = { provisionUser, getAuthToken, sendMessage };

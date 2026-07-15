@@ -1,7 +1,7 @@
 const bcrypt = require('bcryptjs');
 const { v4: uuidv4 } = require('uuid');
 const db = require('./index');
-const { provisionUser } = require('../lib/cometchat');
+const { provisionUser, sendMessage } = require('../lib/cometchat');
 
 const SEED_PASSWORD = 'Del@seed2026!';  // pipeline-canonical e2e password (<Slug>@seed2026!) — the e2e logs in with this
 
@@ -11,8 +11,18 @@ const SEED_USERS = [
   { uid: 'del-cur-001', name: 'Lena Courier',    email: 'courier@del.io',  role: 'courier' },
   { uid: 'del-cus-001', name: 'Sam Customer',    email: 'customer@del.io', role: 'customer' },
   { uid: 'del-smk-001', name: 'Smoke User',      email: 'smoke@del.io',    role: 'smoke' },
-  { uid: 'del-cha-001', name: 'Chat User A',     email: 'chat-a@del.io',   role: 'customer' },
-  { uid: 'del-chb-001', name: 'Chat User B',     email: 'chat-b@del.io',   role: 'customer' },
+];
+
+// Chat/call is mapped to the DEMO ACCOUNTS themselves — a few seeded conversations BETWEEN them so any
+// demo login (admin/dispatcher/courier/customer) lands on real chats it can open, message, and voice/video
+// call. (The web chat lists only EXISTING conversations, so with no seed the demo accounts saw an empty
+// screen; the old chat-a/chat-b scaffold — separate non-demo users — was removed. [from, to, text].)
+const DEMO_CONVERSATIONS = [
+  ['del-cur-001', 'del-cus-001', "Hi Sam! I'm Lena, your courier for the laptop delivery — on my way, ETA ~30 min. 🚚"],
+  ['del-cus-001', 'del-cur-001', "Thanks Lena! I'll be home — please ring the doorbell."],
+  ['del-dsp-001', 'del-cus-001', "Hello Sam, this is Omar from dispatch. Your order is out for delivery today."],
+  ['del-dsp-001', 'del-cur-001', "Lena, please prioritize the laptop delivery to 456 Home Ave — customer is waiting."],
+  ['del-adm-001', 'del-dsp-001', "Omar, great work keeping the on-time rate above 95% this week. 👏"],
 ];
 
 let seeded = false;
@@ -35,9 +45,8 @@ function seed() {
   });
   doSeed();
 
-  // Seed several parcels for the DEMO CUSTOMER (del-cus-001 "Sam Customer") across statuses. Demo data
-  // belongs to demo accounts only — NOT the chat-test users (del-cha/del-chb, which exist solely for the
-  // two-party CometChat chat/call verification) — and the app should show more than one delivery.
+  // Seed several parcels for the DEMO CUSTOMER (del-cus-001 "Sam Customer") across statuses. All demo data
+  // (parcels AND chats) belongs to the demo accounts only, and the app should show more than one delivery.
   const today = new Date().toISOString().slice(0, 10).replace(/-/g, '');
   const daysFromNow = (d) => new Date(Date.now() + d * 864e5).toISOString();
   const HOME = '456 Home Ave, Chicago IL 60614';
@@ -83,7 +92,18 @@ async function seedCometChatUsers() {
   }
 }
 
+let ccConvSeeded = false;
+// Seed real conversations between the demo accounts (run AFTER seedCometChatUsers so both parties exist).
+async function seedCometChatConversations() {
+  if (ccConvSeeded) return;
+  ccConvSeeded = true;
+  for (const [from, to, text] of DEMO_CONVERSATIONS) {
+    await sendMessage(from, to, text);
+  }
+}
+
 module.exports = seed;
 module.exports.SEED_USERS = SEED_USERS;
 module.exports.SEED_PASSWORD = SEED_PASSWORD;
 module.exports.seedCometChatUsers = seedCometChatUsers;
+module.exports.seedCometChatConversations = seedCometChatConversations;

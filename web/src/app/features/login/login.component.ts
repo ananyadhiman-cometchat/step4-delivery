@@ -42,6 +42,12 @@ export class LoginComponent {
     this.error.set('');
   }
 
+  // One-click demo login: fill the credentials AND sign in (better for a live demo than fill-only).
+  protected demoLogin(email: string, password: string): void {
+    this.fill(email, password);
+    this.submit();
+  }
+
   protected submit(): void {
     if (!this.email || !this.password) {
       this.error.set('Please enter your email and password.');
