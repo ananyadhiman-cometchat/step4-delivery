@@ -1,9 +1,11 @@
-FROM node:20-alpine AS build
+FROM node:22-alpine AS build
 
 WORKDIR /app
 
 COPY package*.json ./
-RUN npm ci
+# CometChat Angular UIKit 5.0.4 caps its peer at @angular/common <22, but the app is on Angular 22 →
+# strict `npm ci` fails ERESOLVE. Accept the peer mismatch (the kit's components still compile on 22).
+RUN npm ci --legacy-peer-deps
 
 COPY . .
 RUN npx ng build --configuration production
