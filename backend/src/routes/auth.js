@@ -15,7 +15,10 @@ const UID_PREFIXES = {
 };
 
 function safeUser(u) {
-  return { uid: u.uid, name: u.name, role: u.role, avatar_url: u.avatar_url || null };
+  // Login response = the user's OWN record, so include their email (all clients' User models expect it;
+  // omitting it made strict decoders — iOS Codable — fail with "data couldn't be read (missing)" and left
+  // Android's non-null email null). This is the self record only; other-user listings use users.js's safeUser.
+  return { uid: u.uid, name: u.name, email: u.email, role: u.role, avatar_url: u.avatar_url || null };
 }
 
 function buildResponse(user) {
