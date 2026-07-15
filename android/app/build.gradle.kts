@@ -16,12 +16,12 @@ fun localOrGradleProp(key: String, default: String): String =
 
 android {
     namespace = "com.del.delivery"
-    compileSdk = 35
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.del.delivery"
-        minSdk = 26
-        targetSdk = 35
+        minSdk = 28
+        targetSdk = 36
         versionCode = 1
         versionName = "1.0"
 
@@ -30,6 +30,10 @@ android {
 
         buildConfigField("String", "API_URL", "\"$apiUrl\"")
         buildConfigField("boolean", "ENABLE_DEMO_LOGINS", enableDemoLogins)
+
+        buildConfigField("String", "COMETCHAT_APP_ID",   "\"${localProps.getProperty("cometchat.appId",   "")}\"")
+        buildConfigField("String", "COMETCHAT_REGION",   "\"${localProps.getProperty("cometchat.region",   "")}\"")
+        buildConfigField("String", "COMETCHAT_AUTH_KEY", "\"${localProps.getProperty("cometchat.authKey", "")}\"")
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
     }
@@ -59,7 +63,14 @@ android {
     }
 }
 
+configurations.all {
+    exclude(group = "org.jetbrains", module = "annotations-java5")
+}
+
 dependencies {
+    implementation("com.cometchat:chatuikit-compose-android:6.0.+")
+    implementation("com.cometchat:calls-sdk-android:5.0.+")
+
     implementation(platform(libs.androidx.compose.bom))
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.graphics)

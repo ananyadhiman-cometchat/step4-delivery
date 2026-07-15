@@ -21,9 +21,14 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
+import com.cometchat.chat.core.CometChat
+import com.cometchat.chat.exceptions.CometChatException
+import com.cometchat.chat.models.User as CometChatUser
+import com.cometchat.uikit.core.CometChatUIKit
 import com.del.delivery.AppContainer
 import com.del.delivery.data.local.SessionManager
 import com.del.delivery.ui.screens.chat.ChatScreen
+import com.del.delivery.ui.screens.chat.MessagesScreen
 import com.del.delivery.ui.screens.home.HomeScreen
 import com.del.delivery.ui.screens.home.HomeViewModel
 import com.del.delivery.ui.screens.login.LoginScreen
@@ -47,7 +52,13 @@ sealed class Screen(val route: String) {
         fun createRoute(parcelId: String) = "parcels/$parcelId"
     }
     data object Routes : Screen("routes")
-    data object Chat : Screen("chat")
+    data object Chat : Screen("conversations")
+    data object MessagesUser : Screen("messages/user/{userId}") {
+        fun createRoute(userId: String) = "messages/user/$userId"
+    }
+    data object MessagesGroup : Screen("messages/group/{groupId}") {
+        fun createRoute(groupId: String) = "messages/group/$groupId"
+    }
     data object Track : Screen("track")
     data object Profile : Screen("profile")
 }
@@ -114,6 +125,10 @@ fun AppNavHost(
                     user = user,
                     startDestination = navItems.first().screen.route,
                     onLogout = {
+                        CometChatUIKit.logout(object : CometChat.CallbackListener<String>() {
+                            override fun onSuccess(message: String) {}
+                            override fun onError(e: CometChatException) {}
+                        })
                         sessionManager.clear()
                         rootNavController.navigate(Screen.Login.route) {
                             popUpTo(0) { inclusive = true }
@@ -173,7 +188,40 @@ fun MainNavHost(
         }
 
         composable(Screen.Chat.route) {
-            ChatScreen(currentUser = user)
+            ChatScreen(
+                currentUser = user,
+                onConversationClick = { userId, groupId ->
+                    if (userId != null) {
+                        innerNavController.navigate(Screen.MessagesUser.createRoute(userId))
+                    } else if (groupId != null) {
+                        innerNavController.navigate(Screen.MessagesGroup.createRoute(groupId))
+                    }
+                }
+            )
+        }
+
+        composable(
+            route = Screen.MessagesUser.route,
+            arguments = listOf(navArgument("userId") { type = NavType.StringType })
+        ) { backStack ->
+            val userId = backStack.arguments?.getString("userId") ?: return@composable
+            MessagesScreen(
+                userId = userId,
+                groupId = null,
+                onBack = { innerNavController.popBackStack() }
+            )
+        }
+
+        composable(
+            route = Screen.MessagesGroup.route,
+            arguments = listOf(navArgument("groupId") { type = NavType.StringType })
+        ) { backStack ->
+            val groupId = backStack.arguments?.getString("groupId") ?: return@composable
+            MessagesScreen(
+                userId = null,
+                groupId = groupId,
+                onBack = { innerNavController.popBackStack() }
+            )
         }
 
         composable(Screen.Track.route) {

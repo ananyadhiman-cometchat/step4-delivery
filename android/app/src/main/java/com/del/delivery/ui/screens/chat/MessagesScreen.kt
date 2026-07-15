@@ -1,0 +1,93 @@
+package com.del.delivery.ui.screens.chat
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.consumeWindowInsets
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import com.cometchat.chat.core.CometChat
+import com.cometchat.chat.exceptions.CometChatException
+import com.cometchat.chat.models.Group
+import com.cometchat.chat.models.User as CometChatUser
+import com.cometchat.uikit.compose.presentation.messagecomposer.ui.CometChatMessageComposer
+import com.cometchat.uikit.compose.presentation.messageheader.ui.CometChatMessageHeader
+import com.cometchat.uikit.compose.presentation.messagelist.ui.CometChatMessageList
+
+@Composable
+fun MessagesScreen(
+    userId: String?,
+    groupId: String?,
+    onBack: () -> Unit
+) {
+    var user by remember { mutableStateOf<CometChatUser?>(null) }
+    var group by remember { mutableStateOf<Group?>(null) }
+
+    LaunchedEffect(userId, groupId) {
+        when {
+            userId != null -> CometChat.getUser(
+                userId,
+                object : CometChat.CallbackListener<CometChatUser>() {
+                    override fun onSuccess(fetched: CometChatUser) {
+                        user = fetched
+                        group = null
+                    }
+                    override fun onError(e: CometChatException) {}
+                }
+            )
+            groupId != null -> CometChat.getGroup(
+                groupId,
+                object : CometChat.CallbackListener<Group>() {
+                    override fun onSuccess(fetched: Group) {
+                        group = fetched
+                        user = null
+                    }
+                    override fun onError(e: CometChatException) {}
+                }
+            )
+        }
+    }
+
+    if (user != null || group != null) {
+        Scaffold(contentWindowInsets = WindowInsets.statusBars) { paddingValues ->
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(paddingValues)
+                    .consumeWindowInsets(paddingValues)
+                    .navigationBarsPadding()
+                    .imePadding()
+            ) {
+                CometChatMessageHeader(
+                    modifier = Modifier.fillMaxWidth(),
+                    user = user,
+                    group = group,
+                    onBackPress = onBack
+                )
+                CometChatMessageList(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .weight(1f),
+                    user = user,
+                    group = group
+                )
+                CometChatMessageComposer(
+                    modifier = Modifier.fillMaxWidth(),
+                    user = user,
+                    group = group
+                )
+            }
+        }
+    }
+}

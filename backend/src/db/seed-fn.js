@@ -1,6 +1,7 @@
 const bcrypt = require('bcryptjs');
 const { v4: uuidv4 } = require('uuid');
 const db = require('./index');
+const { provisionUser } = require('../lib/cometchat');
 
 const SEED_PASSWORD = 'Seed1234!';
 
@@ -76,6 +77,13 @@ function seed() {
   seedParcels();
 }
 
+async function seedCometChatUsers() {
+  for (const u of SEED_USERS) {
+    await provisionUser(u.uid, u.name, u.role, null);
+  }
+}
+
 module.exports = seed;
 module.exports.SEED_USERS = SEED_USERS;
 module.exports.SEED_PASSWORD = SEED_PASSWORD;
+module.exports.seedCometChatUsers = seedCometChatUsers;

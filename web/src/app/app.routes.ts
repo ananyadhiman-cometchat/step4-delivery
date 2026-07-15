@@ -36,10 +36,11 @@ export const routes: Routes = [
           import('./features/routes/route-list.component').then(m => m.RouteListComponent),
       },
       {
-        path: 'chat',
+        path: 'conversations',
         loadComponent: () =>
           import('./features/chat/chat.component').then(m => m.ChatComponent),
       },
+      { path: 'chat', redirectTo: 'conversations', pathMatch: 'full' },
       {
         path: 'track/:id',
         loadComponent: () =>

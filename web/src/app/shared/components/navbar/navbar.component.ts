@@ -55,7 +55,7 @@ export class NavbarComponent {
     if (role === 'admin' || role === 'dispatcher') {
       links.push({ path: '/routes', label: 'Routes' });
     }
-    links.push({ path: '/chat', label: 'Conversations' });
+    links.push({ path: '/conversations', label: 'Conversations' });
     return links;
   }
 

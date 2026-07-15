@@ -7,6 +7,7 @@ const seed = require('./db/seed-fn');
 
 migrate();
 seed();
+seed.seedCometChatUsers().catch(err => console.error('[cometchat-seed]', err.message));
 
 const app = express();
 

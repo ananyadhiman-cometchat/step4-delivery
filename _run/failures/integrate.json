@@ -1,0 +1,22 @@
+{
+  "runId": "run-20260715T104959Z-66282",
+  "waveId": null,
+  "slug": "del",
+  "stage": "integrate",
+  "ts": "2026-07-15T11:41:42Z",
+  "class": "skills",
+  "gate": "integrate",
+  "summary": "integrate:del compileExit=65 truncated=[]",
+  "evidence": [
+    "\n> del-backend@1.0.0 build\n> node --check src/server.js && node --check src/app.js && echo 'Syntax OK'\n\nSyntax OK",
+    "chunk-BxJnMF7P.js   | track-component         |   5.70 kB |                 2.07 kB\nchunk-Dr1HxeDw.js   | parcel-list-component   |   4.85 kB |                 1.89 kB\nchunk-xxDZpcWO.js   | dashboard-",
+    "e: file:///Users/admin/Desktop/automate/runs/del/android/app/src/main/java/com/del/delivery/MainActivity.kt:28:47 No value passed for parameter 'call'.\n\n> Task :app:mergeExtDexDebug\n> Task :app:compil",
+    "SwiftCompile normal x86_64 Compiling\\ MainTabBarController.swift /Users/admin/Desktop/automate/runs/del/ios/DeliveryApp/ViewControllers/MainTabBarController.swift (in target 'DeliveryApp' from project"
+  ],
+  "signals": {
+    "exit": 2,
+    "hitMaxTurns": false,
+    "isError": false,
+    "stage": "integrate"
+  }
+}

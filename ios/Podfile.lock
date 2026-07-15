@@ -1,0 +1,20 @@
+PODS:
+  - CometChatSDK (4.1.6)
+  - CometChatUIKitSwift (5.1.16):
+    - CometChatSDK (~> 4.1)
+
+DEPENDENCIES:
+  - CometChatUIKitSwift (~> 5.1)
+
+SPEC REPOS:
+  trunk:
+    - CometChatSDK
+    - CometChatUIKitSwift
+
+SPEC CHECKSUMS:
+  CometChatSDK: 3ea0874f01dc56fa9972db0fceb6fb962dee41f5
+  CometChatUIKitSwift: 117da16f0a6740076bf678d37eef55124bc9e832
+
+PODFILE CHECKSUM: 1068c76a33960083b3f732253035154686f38e4f
+
+COCOAPODS: 1.16.2

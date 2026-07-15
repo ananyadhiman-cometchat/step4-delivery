@@ -19,6 +19,11 @@
     "@angular/forms": "^22.0.0",
     "@angular/platform-browser": "^22.0.0",
     "@angular/router": "^22.0.0",
+    "@cometchat/calls-sdk-javascript": "^5.0.1",
+    "@cometchat/cards-angular": "^1.0.0",
+    "@cometchat/chat-sdk-javascript": "^4.1.12",
+    "@cometchat/chat-uikit-angular": "^5.0.4",
+    "dompurify": "^3.4.12",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0"
   },

@@ -6,6 +6,10 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.cometchat.chat.core.CometChat
+import com.cometchat.chat.exceptions.CometChatException
+import com.cometchat.chat.models.User as CometChatUser
+import com.cometchat.uikit.core.CometChatUIKit
 import com.del.delivery.data.api.NetworkResult
 import com.del.delivery.data.local.SessionManager
 import com.del.delivery.data.repository.AuthRepository
@@ -53,6 +57,13 @@ class LoginViewModel(
                 is NetworkResult.Success -> {
                     val data = result.data
                     sessionManager.save(data.token, data.cometchatAuthToken, data.user)
+                    CometChatUIKit.loginWithAuthToken(
+                        data.cometchatAuthToken,
+                        object : CometChat.CallbackListener<CometChatUser>() {
+                            override fun onSuccess(user: CometChatUser) {}
+                            override fun onError(e: CometChatException) {}
+                        }
+                    )
                     state = state.copy(isLoading = false)
                     _effects.send(LoginEffect.NavigateToHome)
                 }

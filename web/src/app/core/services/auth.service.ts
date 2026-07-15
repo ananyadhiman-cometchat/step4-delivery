@@ -3,9 +3,11 @@ import { HttpClient } from '@angular/common/http';
 import { Router } from '@angular/router';
 import { tap } from 'rxjs/operators';
 import { AuthUser, AuthResponse } from '../models/user.model';
+import { CometChatUIKit } from '@cometchat/chat-uikit-angular';
 
 const TOKEN_KEY = 'del_jwt';
 const USER_KEY = 'del_user';
+const CC_TOKEN_KEY = 'del_cc_token';
 
 @Injectable({ providedIn: 'root' })
 export class AuthService {
@@ -36,8 +38,16 @@ export class AuthService {
       tap(res => {
         localStorage.setItem(TOKEN_KEY, res.token);
         localStorage.setItem(USER_KEY, JSON.stringify(res.user));
+        if (res.cometchat_auth_token) {
+          localStorage.setItem(CC_TOKEN_KEY, res.cometchat_auth_token);
+        }
         this.currentUser.set(res.user);
         this.isAuthenticated.set(true);
+        if (res.cometchat_auth_token) {
+          CometChatUIKit.loginWithAuthToken(res.cometchat_auth_token).catch(e =>
+            console.warn('[CometChat] login error', e),
+          );
+        }
       }),
     );
   }
@@ -45,8 +55,10 @@ export class AuthService {
   logout(): void {
     localStorage.removeItem(TOKEN_KEY);
     localStorage.removeItem(USER_KEY);
+    localStorage.removeItem(CC_TOKEN_KEY);
     this.currentUser.set(null);
     this.isAuthenticated.set(false);
+    CometChatUIKit.logout().catch(e => console.warn('[CometChat] logout error', e));
     this.router.navigate(['/login']);
   }
 }
