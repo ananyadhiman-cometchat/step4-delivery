@@ -34,36 +34,46 @@ function seed() {
   });
   doSeed();
 
-  // Seed parcel between chat-a and chat-b
+  // Seed several parcels for the DEMO CUSTOMER (del-cus-001 "Sam Customer") across statuses. Demo data
+  // belongs to demo accounts only — NOT the chat-test users (del-cha/del-chb, which exist solely for the
+  // two-party CometChat chat/call verification) — and the app should show more than one delivery.
   const today = new Date().toISOString().slice(0, 10).replace(/-/g, '');
-  const trackingNum = `DEL-${today}-001`;
-  const parcelExists = db.prepare('SELECT id FROM parcels WHERE tracking_number = ?').get(trackingNum);
+  const daysFromNow = (d) => new Date(Date.now() + d * 864e5).toISOString();
+  const HOME = '456 Home Ave, Chicago IL 60614';
+  const PARCELS = [
+    { n: '001', status: 'out_for_delivery', courier: 'del-cur-001', desc: 'Electronics package — laptop',  val: '999.00', from: '123 Warehouse Rd, Chicago IL 60601',      eta: 1 },
+    { n: '002', status: 'in_transit',       courier: 'del-cur-001', desc: 'Kitchen appliance — blender',    val: '89.50',  from: '77 Depot St, Chicago IL 60607',          eta: 3 },
+    { n: '003', status: 'assigned',         courier: 'del-cur-001', desc: 'Books — 3 hardcover novels',     val: '54.00',  from: '210 Fulfillment Blvd, Chicago IL 60612', eta: 4 },
+    { n: '004', status: 'pending',          courier: null,          desc: 'Apparel — winter jacket',        val: '149.99', from: '88 Sorting Center Dr, Chicago IL 60609', eta: 5 },
+    { n: '005', status: 'delivered',        courier: 'del-cur-001', desc: 'Home decor — table lamp',        val: '64.00',  from: '123 Warehouse Rd, Chicago IL 60601',      eta: -1 },
+  ];
 
-  if (!parcelExists) {
-    const parcelId = uuidv4();
-    const eta = new Date(Date.now() + 2 * 24 * 60 * 60 * 1000).toISOString();
-
-    db.prepare(`
-      INSERT INTO parcels
-        (id, tracking_number, customer_uid, courier_uid, dispatcher_uid, status,
-         description, declared_value, pickup_address, delivery_address,
-         estimated_delivery, created_at)
-      VALUES
-        (?, ?, 'del-cha-001', 'del-cur-001', 'del-dsp-001', 'in_transit',
-         'Electronics package — laptop', '999.00',
-         '123 Warehouse Rd, Chicago IL 60601',
-         '456 Home Ave, Chicago IL 60614',
-         ?, strftime('%Y-%m-%dT%H:%M:%SZ','now'))
-    `).run(parcelId, trackingNum, eta);
-
-    const insertEvent = db.prepare(`
-      INSERT INTO parcel_events (id, parcel_id, actor_uid, event_type, note, occurred_at)
-      VALUES (?, ?, ?, ?, ?, strftime('%Y-%m-%dT%H:%M:%SZ','now'))
-    `);
-    insertEvent.run(uuidv4(), parcelId, 'del-dsp-001', 'created', null);
-    insertEvent.run(uuidv4(), parcelId, 'del-dsp-001', 'assigned', 'Assigned to Lena Courier');
-    insertEvent.run(uuidv4(), parcelId, 'del-cur-001', 'in_transit', 'Package picked up from warehouse');
-  }
+  const insertParcel = db.prepare(`
+    INSERT INTO parcels
+      (id, tracking_number, customer_uid, courier_uid, dispatcher_uid, status,
+       description, declared_value, pickup_address, delivery_address, estimated_delivery, delivered_at, created_at)
+    VALUES (?, ?, 'del-cus-001', ?, 'del-dsp-001', ?, ?, ?, ?, ?, ?, ?, strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+  `);
+  const insertEvent = db.prepare(`
+    INSERT INTO parcel_events (id, parcel_id, actor_uid, event_type, note, occurred_at)
+    VALUES (?, ?, ?, ?, ?, strftime('%Y-%m-%dT%H:%M:%SZ','now'))
+  `);
+  const seedParcels = db.transaction(() => {
+    for (const p of PARCELS) {
+      const trackingNum = `DEL-${today}-${p.n}`;
+      if (db.prepare('SELECT id FROM parcels WHERE tracking_number = ?').get(trackingNum)) continue;
+      const parcelId = uuidv4();
+      const delivered = p.status === 'delivered' ? daysFromNow(-1) : null;
+      insertParcel.run(parcelId, trackingNum, p.courier, p.status, p.desc, p.val, p.from, HOME, daysFromNow(p.eta), delivered);
+      insertEvent.run(uuidv4(), parcelId, 'del-dsp-001', 'created', null);
+      if (p.courier) insertEvent.run(uuidv4(), parcelId, 'del-dsp-001', 'assigned', 'Assigned to Lena Courier');
+      if (['in_transit', 'out_for_delivery', 'delivered'].includes(p.status)) {
+        insertEvent.run(uuidv4(), parcelId, 'del-cur-001', 'picked_up', 'Package picked up from warehouse');
+      }
+      if (p.status === 'delivered') insertEvent.run(uuidv4(), parcelId, 'del-cur-001', 'delivered', 'Delivered to recipient');
+    }
+  });
+  seedParcels();
 }
 
 module.exports = seed;

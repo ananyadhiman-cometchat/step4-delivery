@@ -64,6 +64,10 @@ final class ParcelDetailViewController: UIViewController {
         stack.addArrangedSubview(makeRow("Value", "$\(parcel.declaredValue)"))
         stack.addArrangedSubview(makeRow("From", parcel.pickupAddress))
         stack.addArrangedSubview(makeRow("To", parcel.deliveryAddress))
+        stack.addArrangedSubview(makeRow("Customer", parcel.customerName ?? parcel.customerUid))
+        if let courier = parcel.courierName ?? parcel.courierUid {
+            stack.addArrangedSubview(makeRow("Courier", courier))
+        }
         stack.addArrangedSubview(makeRow("ETA", parcel.estimatedDelivery.isoDateFormatted()))
         if let delivered = parcel.deliveredAt {
             stack.addArrangedSubview(makeRow("Delivered", delivered.isoDateFormatted()))

@@ -54,6 +54,9 @@ struct Parcel: Decodable {
     let estimatedDelivery: String
     let deliveredAt: String?
     let createdAt: String
+    let customerName: String?   // resolved by the API's users join
+    let courierName: String?
+    let dispatcherName: String?
 
     enum CodingKeys: String, CodingKey {
         case id, status, description
@@ -67,6 +70,9 @@ struct Parcel: Decodable {
         case estimatedDelivery = "estimated_delivery"
         case deliveredAt = "delivered_at"
         case createdAt = "created_at"
+        case customerName = "customer_name"
+        case courierName = "courier_name"
+        case dispatcherName = "dispatcher_name"
     }
 
     var parcelStatus: ParcelStatus { ParcelStatus(rawValue: status) ?? .pending }
