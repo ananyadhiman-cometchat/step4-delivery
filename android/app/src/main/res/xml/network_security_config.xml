@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  App-owned network security policy. A merged dependency (Jitsi/WebRTC in the CometChat calls SDK) ships
+  its own networkSecurityConfig that overrides android:usesCleartextTraffic and blocks plain-HTTP to the
+  local dev/demo backend (10.0.2.2:3000 on the emulator). We tools:replace that config with this one so
+  cleartext to the local backend hosts is permitted, while HTTPS everywhere else still trusts system CAs.
+-->
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">10.0.2.2</domain>
+        <domain includeSubdomains="true">localhost</domain>
+        <domain includeSubdomains="true">127.0.0.1</domain>
+    </domain-config>
+    <base-config cleartextTrafficPermitted="false">
+        <trust-anchors>
+            <certificates src="system" />
+        </trust-anchors>
+    </base-config>
+</network-security-config>

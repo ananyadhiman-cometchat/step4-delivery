@@ -1,5 +1,20 @@
 :host { display: block; min-height: 100vh; }
 
+// Incoming-call toast must sit ABOVE the fixed navbar (z-index: 100), not be hidden under it.
+// Full-width row pinned to the top, centered; empty when there's no call so it never blocks the app.
+.cc-call-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 2000;
+  display: flex;
+  justify-content: center;
+  pointer-events: none;
+}
+.cc-call-overlay > * { pointer-events: auto; }
+:host ::ng-deep .cometchat-incoming-call { z-index: 2000; }
+
 .main-content {
   background: var(--bg);
   min-height: 100vh;

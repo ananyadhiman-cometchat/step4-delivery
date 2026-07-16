@@ -110,7 +110,7 @@ data class PatchRouteRequest(
 )
 
 object DemoAccounts {
-    const val PASSWORD = "Seed1234!"
+    const val PASSWORD = "Del@seed2026!"
 
     data class DemoAccount(val role: String, val label: String, val email: String, val name: String, val uid: String)
 

@@ -172,7 +172,8 @@ fun LoginScreen(
             if (BuildConfig.ENABLE_DEMO_LOGINS) {
                 Spacer(Modifier.height(32.dp))
                 DemoAccountsSection(onFillCredentials = { email, password ->
-                    viewModel.fillDemo(email, password)
+                    viewModel.fillDemo(email, password)   // sets state synchronously…
+                    viewModel.login()                     // …then sign in (one-click demo login)
                 })
             }
 
