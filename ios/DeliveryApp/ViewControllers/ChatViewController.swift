@@ -3,8 +3,8 @@ import CometChatUIKitSwift
 import CometChatSDK
 
 // Disambiguate CometChat SDK types from the app's own User struct
-private typealias CCUser  = CometChatSDK.User
-private typealias CCGroup = CometChatSDK.Group
+typealias CCUser  = CometChatSDK.User
+typealias CCGroup = CometChatSDK.Group
 
 // MARK: - ChatViewController
 //

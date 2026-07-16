@@ -3,6 +3,11 @@ use_frameworks!
 
 target 'DeliveryApp' do
   pod 'CometChatUIKitSwift', '~> 5.1'
+  # Companion modules the CometChat pods import but do NOT bundle/declare — add them explicitly, else
+  # the build fails with "no such module 'CometChatStarscream' / 'CometChatCardsSwift'". (NOT un-compilable,
+  # NOT an Xcode-version issue — these two modules are just missing from the default pods.)
+  pod 'CometChatStarscream', :podspec => 'CometChatStarscream.podspec'  # local podspec → CDN xcframework
+  pod 'CometChatCardsSwift', '~> 1.1'                                    # published pod, not pulled transitively
 end
 
 post_install do |installer|
