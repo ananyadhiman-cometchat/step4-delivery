@@ -27,8 +27,23 @@ final class MainTabBarController: UITabBarController, CometChatCallDelegate {
         // Always listen for call state so the incoming overlay is shown ONLY for a real call and hidden
         // otherwise. On iOS 26 the kit renders a phantom empty incoming banner at mount that otherwise sits
         // stuck at the top of the app. -DEMO_AUTOACCEPT additionally auto-accepts (pipeline native↔native).
+        // IMPORTANT: registration must wait for CometChat init/login — this VC appears BEFORE the async
+        // CometChatUIKit.init in SceneDelegate completes, and a listener added pre-init never fires
+        // (the symptom: a real incoming call shows NO toast because the reveal listener is dead).
         autoAcceptEnabled = ProcessInfo.processInfo.arguments.contains("-DEMO_AUTOACCEPT")
+        registerCallListener(attempt: 0)
+    }
+
+    private func registerCallListener(attempt: Int) {
+        guard attempt < 30 else { NSLog("[calls] gave up registering listener (no CometChat login)"); return }
+        guard CometChat.getLoggedInUser() != nil else {
+            DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) { [weak self] in
+                self?.registerCallListener(attempt: attempt + 1)
+            }
+            return
+        }
         CometChat.addCallListener("incoming-visibility", self)
+        NSLog("[calls] listener registered (post-login, attempt \(attempt))")
     }
 
     private func setOverlayHidden(_ hidden: Bool) {
@@ -37,6 +52,7 @@ final class MainTabBarController: UITabBarController, CometChatCallDelegate {
 
     @objc func onIncomingCallReceived(incomingCall: Call?, error: CometChatException?) {
         guard let sessionID = incomingCall?.sessionID else { return }
+        NSLog("[calls] incoming call received (\(sessionID)) — revealing toast")
         setOverlayHidden(false)   // reveal the real incoming toast
         guard autoAcceptEnabled, !autoAccepting else { return }
         autoAccepting = true
