@@ -92,6 +92,20 @@ final class LoginViewController: UIViewController {
         if showDemoAccounts { setupDemoAccounts() }
     }
 
+    override func viewDidAppear(_ animated: Bool) {
+        super.viewDidAppear(animated)
+        // Demo/automation hook: `simctl launch <bundle> -DEMO_AUTOLOGIN <role>` logs straight in with the
+        // seeded demo account for that role. No-op in normal use (the arg is never present). Lets the
+        // pipeline (and this simulator demo) capture logged-in iOS states without UI-tap/Accessibility infra.
+        let args = ProcessInfo.processInfo.arguments
+        if let i = args.firstIndex(of: "-DEMO_AUTOLOGIN"), i + 1 < args.count,
+           let acct = demoAccounts.first(where: { $0.role == args[i + 1] }) {
+            emailField.text = acct.email
+            passwordField.text = DemoAccount.password
+            loginTapped()
+        }
+    }
+
     // MARK: - Layout
 
     private func setupLayout() {
@@ -238,6 +252,8 @@ final class LoginViewController: UIViewController {
         emailField.text = account.email
         passwordField.text = DemoAccount.password
         errorLabel.isHidden = true
+        // One-tap demo login (parity with web/android): fill + submit in a single tap.
+        loginTapped()
     }
 
     @objc private func loginTapped() {

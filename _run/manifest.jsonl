@@ -23,3 +23,41 @@
 {"ts": "2026-07-15T11:41:42Z", "runId": "run-20260715T104959Z-66282", "waveId": null, "slug": "del", "stage": "integrate", "evt": "codegen_end", "component": "ios", "compileExit": 65, "agentOk": true, "hitMaxTurns": false, "tokens": 40505, "costUsd": 2.0858102499999998}
 {"ts": "2026-07-15T11:41:42Z", "runId": "run-20260715T104959Z-66282", "waveId": null, "slug": "del", "stage": "integrate", "evt": "failure", "cause": "skills", "gate": "integrate", "summary": "integrate:del compileExit=65 truncated=[]"}
 {"ts": "2026-07-15T11:41:42Z", "runId": "run-20260715T104959Z-66282", "waveId": null, "slug": "del", "stage": "integrate", "evt": "stage_end", "exit": 2, "durationS": 3103.4}
+{"ts": "2026-07-15T17:12:50Z", "runId": "run-20260715T171250Z-6914", "waveId": null, "slug": "del", "stage": "verify", "evt": "stage_start"}
+{"ts": "2026-07-15T17:14:52Z", "runId": "run-20260715T171250Z-6914", "waveId": null, "slug": "del", "stage": "verify", "evt": "reboot", "dockerUp": false, "backendOk": false, "webOk": false}
+{"ts": "2026-07-15T17:14:52Z", "runId": "run-20260715T171250Z-6914", "waveId": null, "slug": "del", "stage": "verify", "evt": "failure", "cause": "infra", "gate": "integratedUp", "summary": "verify:del integrated system did not boot healthy (backend=False web=False)"}
+{"ts": "2026-07-15T17:14:52Z", "runId": "run-20260715T171250Z-6914", "waveId": null, "slug": "del", "stage": "verify", "evt": "stage_end", "exit": 2, "durationS": 122.2}
+{"ts": "2026-07-15T18:03:20Z", "runId": "run-20260715T180320Z-8277", "waveId": null, "slug": "del", "stage": "verify", "evt": "stage_start"}
+{"ts": "2026-07-15T18:03:31Z", "runId": "run-20260715T180320Z-8277", "waveId": null, "slug": "del", "stage": "verify", "evt": "reboot", "dockerUp": false, "backendOk": false, "webOk": false}
+{"ts": "2026-07-15T18:03:31Z", "runId": "run-20260715T180320Z-8277", "waveId": null, "slug": "del", "stage": "verify", "evt": "failure", "cause": "infra", "gate": "integratedUp", "summary": "verify:del integrated system did not boot healthy (backend=False web=False)"}
+{"ts": "2026-07-15T18:03:31Z", "runId": "run-20260715T180320Z-8277", "waveId": null, "slug": "del", "stage": "verify", "evt": "stage_end", "exit": 2, "durationS": 10.8}
+{"ts": "2026-07-15T18:07:41Z", "runId": "run-20260715T180741Z-8584", "waveId": null, "slug": "del", "stage": "verify", "evt": "stage_start"}
+{"ts": "2026-07-15T18:08:56Z", "runId": "run-20260715T180741Z-8584", "waveId": null, "slug": "del", "stage": "verify", "evt": "reboot", "dockerUp": true, "backendOk": true, "webOk": true}
+{"ts": "2026-07-15T18:08:57Z", "runId": "run-20260715T180741Z-8584", "waveId": null, "slug": "del", "stage": "verify", "evt": "chat_pair", "mode": "fixed-chat-ab", "ok": true, "web": "chat-b@del.io", "mobile": "chat-a@del.io"}
+{"ts": "2026-07-15T18:12:32Z", "runId": "run-20260715T180741Z-8584", "waveId": null, "slug": "del", "stage": "verify", "evt": "verdict", "refuted": true, "sdk": false, "chatRx": false, "call": false, "twoparty": false, "vision": null}
+{"ts": "2026-07-15T18:12:32Z", "runId": "run-20260715T180741Z-8584", "waveId": null, "slug": "del", "stage": "verify", "evt": "failure", "cause": "harness", "gate": "verify", "summary": "verify:del refuted (sdk=False chatRx=False call=False vision=None)"}
+{"ts": "2026-07-15T18:12:32Z", "runId": "run-20260715T180741Z-8584", "waveId": null, "slug": "del", "stage": "verify", "evt": "stage_end", "exit": 2, "durationS": 290.3}
+{"ts": "2026-07-15T18:20:24Z", "runId": "run-20260715T182024Z-9066", "waveId": null, "slug": "del", "stage": "verify", "evt": "stage_start"}
+{"ts": "2026-07-15T18:21:55Z", "runId": "run-20260715T182024Z-9066", "waveId": null, "slug": "del", "stage": "verify", "evt": "reboot", "dockerUp": true, "backendOk": true, "webOk": true}
+{"ts": "2026-07-15T18:21:56Z", "runId": "run-20260715T182024Z-9066", "waveId": null, "slug": "del", "stage": "verify", "evt": "chat_pair", "mode": "fixed-chat-ab", "ok": true, "web": "chat-b@del.io", "mobile": "chat-a@del.io"}
+{"ts": "2026-07-15T18:25:32Z", "runId": "run-20260715T182024Z-9066", "waveId": null, "slug": "del", "stage": "verify", "evt": "verdict", "refuted": true, "sdk": false, "chatRx": false, "call": false, "twoparty": false, "vision": null}
+{"ts": "2026-07-15T18:25:32Z", "runId": "run-20260715T182024Z-9066", "waveId": null, "slug": "del", "stage": "verify", "evt": "failure", "cause": "harness", "gate": "verify", "summary": "verify:del refuted (sdk=False chatRx=False call=False vision=None)"}
+{"ts": "2026-07-15T18:25:32Z", "runId": "run-20260715T182024Z-9066", "waveId": null, "slug": "del", "stage": "verify", "evt": "stage_end", "exit": 2, "durationS": 308.5}
+{"ts": "2026-07-15T18:33:40Z", "runId": "run-20260715T183340Z-9505", "waveId": null, "slug": "del", "stage": "verify", "evt": "stage_start"}
+{"ts": "2026-07-15T18:35:12Z", "runId": "run-20260715T183340Z-9505", "waveId": null, "slug": "del", "stage": "verify", "evt": "reboot", "dockerUp": true, "backendOk": true, "webOk": true}
+{"ts": "2026-07-15T18:35:13Z", "runId": "run-20260715T183340Z-9505", "waveId": null, "slug": "del", "stage": "verify", "evt": "chat_pair", "mode": "fixed-chat-ab", "ok": true, "web": "chat-b@del.io", "mobile": "chat-a@del.io"}
+{"ts": "2026-07-15T18:39:29Z", "runId": "run-20260715T183340Z-9505", "waveId": null, "slug": "del", "stage": "verify", "evt": "verdict", "refuted": true, "sdk": false, "chatRx": false, "call": false, "twoparty": false, "vision": null}
+{"ts": "2026-07-15T18:39:29Z", "runId": "run-20260715T183340Z-9505", "waveId": null, "slug": "del", "stage": "verify", "evt": "failure", "cause": "harness", "gate": "verify", "summary": "verify:del refuted (sdk=False chatRx=False call=False vision=None)"}
+{"ts": "2026-07-15T18:39:29Z", "runId": "run-20260715T183340Z-9505", "waveId": null, "slug": "del", "stage": "verify", "evt": "stage_end", "exit": 2, "durationS": 349.0}
+{"ts": "2026-07-15T18:58:53Z", "runId": "run-20260715T185853Z-10764", "waveId": null, "slug": "del", "stage": "verify", "evt": "stage_start"}
+{"ts": "2026-07-15T18:59:23Z", "runId": "run-20260715T185853Z-10764", "waveId": null, "slug": "del", "stage": "verify", "evt": "reboot", "dockerUp": true, "backendOk": true, "webOk": true}
+{"ts": "2026-07-15T18:59:24Z", "runId": "run-20260715T185853Z-10764", "waveId": null, "slug": "del", "stage": "verify", "evt": "chat_pair", "mode": "fixed-chat-ab", "ok": true, "web": "chat-b@del.io", "mobile": "chat-a@del.io"}
+{"ts": "2026-07-15T19:07:04Z", "runId": "run-20260715T185853Z-10764", "waveId": null, "slug": "del", "stage": "verify", "evt": "verdict", "refuted": true, "sdk": true, "chatRx": true, "call": false, "twoparty": false, "vision": true}
+{"ts": "2026-07-15T19:07:04Z", "runId": "run-20260715T185853Z-10764", "waveId": null, "slug": "del", "stage": "verify", "evt": "failure", "cause": "harness", "gate": "verify", "summary": "verify:del refuted (sdk=True chatRx=True call=False vision=True)"}
+{"ts": "2026-07-15T19:07:04Z", "runId": "run-20260715T185853Z-10764", "waveId": null, "slug": "del", "stage": "verify", "evt": "stage_end", "exit": 2, "durationS": 491.2}
+{"ts": "2026-07-15T19:11:01Z", "runId": "run-20260715T191101Z-11478", "waveId": null, "slug": "del", "stage": "verify", "evt": "stage_start"}
+{"ts": "2026-07-15T19:12:32Z", "runId": "run-20260715T191101Z-11478", "waveId": null, "slug": "del", "stage": "verify", "evt": "reboot", "dockerUp": true, "backendOk": true, "webOk": true}
+{"ts": "2026-07-15T19:12:33Z", "runId": "run-20260715T191101Z-11478", "waveId": null, "slug": "del", "stage": "verify", "evt": "chat_pair", "mode": "fixed-chat-ab", "ok": true, "web": "chat-b@del.io", "mobile": "chat-a@del.io"}
+{"ts": "2026-07-15T19:21:11Z", "runId": "run-20260715T191101Z-11478", "waveId": null, "slug": "del", "stage": "verify", "evt": "verdict", "refuted": true, "sdk": true, "chatRx": true, "call": false, "twoparty": false, "vision": false}
+{"ts": "2026-07-15T19:21:11Z", "runId": "run-20260715T191101Z-11478", "waveId": null, "slug": "del", "stage": "verify", "evt": "failure", "cause": "skills", "gate": "verify", "summary": "verify:del refuted (sdk=True chatRx=True call=False vision=False)"}
+{"ts": "2026-07-15T19:21:11Z", "runId": "run-20260715T191101Z-11478", "waveId": null, "slug": "del", "stage": "verify", "evt": "stage_end", "exit": 2, "durationS": 610.9}

@@ -188,7 +188,7 @@ struct DemoAccount {
     let email: String
     let name: String
     let uid: String
-    static let password = "Seed1234!"
+    static let password = "Del@seed2026!"  // must match backend seed-fn.js SEED_PASSWORD (<Slug>@seed2026!)
 }
 
 let demoAccounts: [DemoAccount] = [

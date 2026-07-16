@@ -8,6 +8,10 @@ target 'DeliveryApp' do
   # NOT an Xcode-version issue — these two modules are just missing from the default pods.)
   pod 'CometChatStarscream', :podspec => 'CometChatStarscream.podspec'  # local podspec → CDN xcframework
   pod 'CometChatCardsSwift', '~> 1.1'                                    # published pod, not pulled transitively
+  # Calls ENGINE — required for CometChat.initiateCall / startSession. Without it the incoming-call UI
+  # component still renders (it's part of the UI Kit) but placing/connecting a call fails at runtime with
+  # "Framework not installed please install". The UI Kit does NOT bundle the runtime calls framework.
+  pod 'CometChatCallsSDK', '~> 4.1'
 end
 
 post_install do |installer|

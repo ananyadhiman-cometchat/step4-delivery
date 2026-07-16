@@ -79,12 +79,16 @@ final class ChatViewController: UIViewController {
     private func openConversation(with uid: String) {
         CometChat.getUser(UID: uid) { [weak self] ccUser in
             guard let self, let ccUser = ccUser else { return }
-            let messagesVC = MessagesVC()
-            messagesVC.chatUser = ccUser
-            self.navigationController?.pushViewController(messagesVC, animated: true)
+            // CometChat SDK callbacks fire on a BACKGROUND thread — all UIKit work must hop to main,
+            // else UIKit asserts "Call must be made on main thread" and the app crashes.
+            DispatchQueue.main.async {
+                let messagesVC = MessagesVC()
+                messagesVC.chatUser = ccUser
+                self.navigationController?.pushViewController(messagesVC, animated: true)
+            }
         } onError: { [weak self] _ in
-            // Fallback: show all conversations
-            self?.embedConversations()
+            // Fallback: show all conversations (also a UIKit mutation → main thread)
+            DispatchQueue.main.async { self?.embedConversations() }
         }
     }
 }

@@ -1,20 +1,39 @@
 PODS:
+  - CometChatCallsSDK (4.2.3):
+    - CometChatWebRTC (= 124.0.4)
+  - CometChatCardsSwift (1.1.0)
   - CometChatSDK (4.1.6)
+  - CometChatStarscream (1.0.2)
   - CometChatUIKitSwift (5.1.16):
     - CometChatSDK (~> 4.1)
+  - CometChatWebRTC (124.0.4)
 
 DEPENDENCIES:
+  - CometChatCallsSDK (~> 4.1)
+  - CometChatCardsSwift (~> 1.1)
+  - CometChatStarscream (from `CometChatStarscream.podspec`)
   - CometChatUIKitSwift (~> 5.1)
 
 SPEC REPOS:
   trunk:
+    - CometChatCallsSDK
+    - CometChatCardsSwift
     - CometChatSDK
     - CometChatUIKitSwift
+    - CometChatWebRTC
+
+EXTERNAL SOURCES:
+  CometChatStarscream:
+    :podspec: CometChatStarscream.podspec
 
 SPEC CHECKSUMS:
+  CometChatCallsSDK: 6a714a3a1dcfae8b6fe31e8447a2d943672aa80a
+  CometChatCardsSwift: 001b23737b0816df9406a1fb0afff8f717e3af6f
   CometChatSDK: 3ea0874f01dc56fa9972db0fceb6fb962dee41f5
+  CometChatStarscream: 14db4efb68c6d3965e84e0104ca22b27600d0ee9
   CometChatUIKitSwift: 117da16f0a6740076bf678d37eef55124bc9e832
+  CometChatWebRTC: 45d400d7f0135ab3923d6b4291715b61582e8c46
 
-PODFILE CHECKSUM: 1068c76a33960083b3f732253035154686f38e4f
+PODFILE CHECKSUM: a584dbbdace3926e70ba064399861500d9805acf
 
 COCOAPODS: 1.16.2

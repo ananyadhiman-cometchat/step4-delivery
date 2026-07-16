@@ -310,3 +310,55 @@ tr:hover td { background: var(--gray-50); }
   .page-header { flex-direction: column; align-items: flex-start; gap: 12px; }
   .filters { flex-direction: column; align-items: flex-start; }
 }
+
+/* ---------------------------------------------------------------------------
+   CometChat ongoing/active-call surface — GLOBAL, load-bearing.
+
+   The Calls SDK (@cometchat/calls-sdk-javascript) mounts a video-tile grid and
+   measures it with a ResizeObserver:
+
+       if (width <= 0 || height <= 0 || tiles <= 0)
+         throw "Container dimensions and number of tiles must be positive"
+
+   ROOT CAUSE (the real one): the grid <div class="cometchat-calls-tile-grid-
+   container"> is sized by an INLINE style —
+       height: calc(100% - var(--cometchat-calls-call-footer-height)
+                          - var(--cometchat-calls-call-header-height))
+   but the SDK references those two custom properties WITHOUT EVER DEFINING them
+   (verified: they appear exactly once in the SDK bundle — this calc — and are
+   set nowhere, statically or at runtime; the Angular UI Kit doesn't define them
+   either). A calc() containing an undefined var() with no fallback is invalid at
+   computed-value time, so `height` falls back to `auto` → the grid collapses to
+   0 → the observer measures 0 height → the error fires and the grid never lays
+   out. DEFINING the two variables makes the calc resolve to a positive height.
+   (This is a genuine CometChat calls-SDK gap, recorded in the ledger.) */
+:root {
+  --cometchat-calls-call-header-height: 60px;
+  --cometchat-calls-call-footer-height: 80px;
+}
+
+/* The kit renders <cometchat-ongoing-call> (inside <cometchat-incoming-call>)
+   and hands its inner .cometchat-ongoing-call <div> to the Calls SDK. Keep that
+   container full-viewport so the grid's `100%` chain has a bounded root — GLOBAL
+   (parsed before any component mounts) so it's sized the instant it connects. */
+cometchat-incoming-call.cometchat-incoming-call--ongoing {
+  position: fixed !important;
+  inset: 0 !important;
+  z-index: 2001 !important;   /* above the incoming-toast overlay (2000) and navbar (100) */
+}
+cometchat-ongoing-call {
+  position: fixed !important;
+  inset: 0 !important;
+  width: 100vw !important;
+  height: 100vh !important;
+  display: block !important;
+  z-index: 2002 !important;
+}
+cometchat-ongoing-call .cometchat-ongoing-call {
+  position: absolute !important;
+  inset: 0 !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 1px;             /* never let the observer see a 0 dimension */
+  min-height: 1px;
+}
