@@ -4,16 +4,11 @@
 // Full-width row pinned to the top, centered; empty when there's no call so it never blocks the app.
 .cc-call-overlay {
   position: fixed;
-  top: 0;
-  left: 0;
-  right: 0;
-  z-index: 2000;
-  display: flex;
-  justify-content: center;
-  pointer-events: none;
+  inset: 0;              // full viewport — must NOT constrain the ongoing-call screen to a top strip
+  z-index: 2000;         // above the fixed navbar (z-index: 100), so the incoming toast isn't hidden
+  pointer-events: none;  // empty when there's no call → never blocks the app underneath
 }
 .cc-call-overlay > * { pointer-events: auto; }
-:host ::ng-deep .cometchat-incoming-call { z-index: 2000; }
 
 .main-content {
   background: var(--bg);
